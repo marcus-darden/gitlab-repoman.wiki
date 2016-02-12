@@ -38,33 +38,42 @@ Endpoint [Method]                                            | Description
 
 ## JK's Mapping
 
-This is a work in progress!
+### Blackouts
+
+* Course Name: `edit` (due to editing the user's profile), `course` (due to course creation)
+
+Both blackouts could go away if the pattern changed to: `/{uniqname}/course/{course label}`
 
 Endpoint [Method]                                            | Description
--------------------------------------------------------------|------------
-/                                                            | Homepage/Login
-                                                             | 
-/{uniqname}                                                  | Course creator's page
-                                                             | 
-/{uniqname}/edit                                             | Edit course creator
-/{uniqname} [POST]                                           | Execute course creator edits
-/{uniqname}/course/new (blackout `new`)                      | New course form
-/{uniqname}/course [POST]                                    | Execute course creation
-                                                             | 
-/{uniqname}/course/{course label}                            | Course page
-                                                             | 
-/{uniqname}/course/{course label}/edit                       | Edit course
-/{uniqname}/course/{course label} [POST]                     | Execute course edits
-/{uniqname}/course/{course label}/staff                      | Edit course staff
-/{uniqname}/course/{course label}/staff [POST]               | Execute course staff edits
-/{uniqname}/course/{course label}/roster                     | Edit course roster
-/{uniqname}/course/{course label}/roster [POST]              | Execute course roster edits
-/{uniqname}/course/{course label}/assignment/new (blackout `new`) | New assignment form
-/{uniqname}/course/{course label}/assignment [POST]          | Execute assignment creation
-                                                             | 
-/{uniqname}/course/{course label}/assignment/{assignment label}                | Assignment page
-                                                             | 
-/{uniqname}/course/{course label}/assignment/{assignment label}/edit              | Edit assignment
-/{uniqname}/course/{course label}/assignment/{assignment label} [POST]       | Execute assignment edits
-/{uniqname}/course/{course label}/assignment/{assignment label}/teams        | Edit teams
-/{uniqname}/course/{course label}/assignment/{assignment label}/teams [POST] | Execute team edits
+----------------------------------------------------------------------|------------
+/                                                                     | Homepage/Login
+                                                                      |
+/{uniqname}                                                           | Course creator's page
+/{uniqname}/edit (blackout `edit`)                                    | Edit course creator
+/{uniqname} [POST]                                                    | Execute course creator edits
+                                                                      |
+/{uniqname}/course (blackout `course`)                                | New course form
+/{uniqname}/course [POST]                                             | Execute course creation
+                                                                      |
+/{uniqname}/{course label}                                            | Course page
+/{uniqname}/{course label}/edit                                       | Edit course
+/{uniqname}/{course label} [POST]                                     | Execute course edits
+                                                                      |
+/{uniqname}/{course label}/staff                                      | Course staff page
+/{uniqname}/{course label}/staff/edit                                 | Edit course staff
+/{uniqname}/{course label}/staff [POST]                               | Execute course staff edits
+                                                                      |
+/{uniqname}/{course label}/roster                                     | Course roster page
+/{uniqname}/{course label}/roster/edit                                | Edit course roster
+/{uniqname}/{course label}/roster [POST]                              | Execute course roster edits
+                                                                      |
+/{uniqname}/{course label}/assignment                                 | New assignment form (no blackout!)
+/{uniqname}/{course label}/assignment [POST]                          | Execute assignment creation
+                                                                      |
+/{uniqname}/{course label}/assignment/{assignment label}              | Assignment page
+/{uniqname}/{course label}/assignment/{assignment label}/edit         | Edit assignment
+/{uniqname}/{course label}/assignment/{assignment label} [POST]       | Execute assignment edits
+                                                                      |
+/{uniqname}/{course label}/assignment/{assignment label}/teams        | Teams page
+/{uniqname}/{course label}/assignment/{assignment label}/teams/edit   | Edit teams
+/{uniqname}/{course label}/assignment/{assignment label}/teams [POST] | Execute team edits
