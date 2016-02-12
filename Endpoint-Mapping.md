@@ -1,3 +1,11 @@
+## Goals
+
+* Uniqname *CANNOT* have blackout values
+* MMD would prefer no blackout values for course and assignment IDs
+* JK would prefer consistent, guessable URLs
+
+## MMD's Mapping
+
 Endpoint [Method]                                            | Description
 -------------------------------------------------------------|------------
 /                                                            | Homepage/Login
